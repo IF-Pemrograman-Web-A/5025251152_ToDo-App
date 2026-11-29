@@ -2,6 +2,7 @@
     "name": "todoapp/e07",
     "require": {
         "php": ">=8.2",
-        "ext-pdo_mysql": "*"
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*"
     }
 }
