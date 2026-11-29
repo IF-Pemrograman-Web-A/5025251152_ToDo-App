@@ -1,4 +1,4 @@
-# [E06] The Endpoint of Portals — ToDo App
+# [E07] The Surface Realm
 
 ## Identitas
 - Nama : Dewa Ngakan Putu Sunyananda Triyanca
@@ -6,85 +6,19 @@
 - Kelas : Pemrograman Web (A)
 
 ## Deskripsi
-Aplikasi ToDo berbasis PHP dan MySQL yang mengembangkan PWA E05 dengan REST API untuk pengelolaan tugas. Aplikasi dapat dipasang, dibuka tanpa jaringan setelah kunjungan awal, serta menyimpan perubahan secara lokal sebelum disinkronkan ke server.
+To Do List adalah aplikasi web untuk mencatat dan mengelola tugas. Aplikasi ini dibuat sebagai tugas E07 mata kuliah Pemrograman Web dan di deploy agar dapat diakses secara online. Aplikasi ini di menggunakan railway sebagai platform hosting dengan model SaaS.
 
-CRUD tugas langsung menggunakan satu resource REST, `api/todos.php`. Endpoint sinkronisasi antrean offline (`api/sync_todo.php`) dan endpoint unggah foto (`api/upload_photo.php`) tetap terpisah karena menangani alur khusus.
+## Live Application
+[webapp](https://todoapp152.up.railway.app/)
 
-### Daftar Endpoint
-
-| Metode | Endpoint | Fungsi | Respons sukses |
-|---|---|---|---:|
-| GET | `/api/todos.php?type=personal` | Membaca daftar Personal | 200 OK |
-| GET | `/api/todos.php?type=shared` | Membaca daftar Shared | 200 OK |
-| GET | `/api/todos.php?id={id}` | Membaca detail tugas yang dapat diakses | 200 OK |
-| POST | `/api/todos.php` | Membuat tugas | 201 Created |
-| PATCH | `/api/todos.php?id={id}` | Memperbarui sebagian field tugas Personal | 200 OK |
-| PUT | `/api/todos.php?id={id}` | Memperbarui data tugas | 200 OK |
-| DELETE | `/api/todos.php?id={id}` | Menghapus tugas Personal | 204 No Content |
-
-Contoh body untuk membuat tugas:
-
-```json
-{
-  "title": "Belajar REST API",
-  "description": "Menguji endpoint tugas",
-  "task_type": "personal",
-  "due_date": null,
-  "image_path": null
-}
-```
-
-Contoh body untuk PATCH:
-
-```json
-{
-  "title": "Belajar REST API",
-  "description": "Endpoint sudah diuji",
-  "completed": true
-}
-```
-
-Respons GET, POST, dan PATCH menggunakan JSON dengan properti `success` dan `data`. DELETE yang berhasil mengembalikan `204 No Content` tanpa body.
-
-### Kode Respons Error
-
-| Status | Kode contoh | Kondisi |
-|---:|---|---|
-| 400 Bad Request | `invalid_json`, `title_required`, `invalid_type` | JSON, parameter, atau data tidak valid |
-| 403 Forbidden | `forbidden` | Tugas tidak boleh diubah/dihapus oleh akses demo saat ini |
-| 404 Not Found | `todo_not_found` | ID tugas tidak ditemukan atau tidak dapat diakses |
-| 405 Method Not Allowed | `method_not_allowed` | Metode HTTP tidak didukung |
-| 500 Internal Server Error | `database_error`, `internal_error` | Database atau server mengalami kesalahan |
-
-Contoh respons error:
-
-```json
-{
-  "success": false,
-  "error": {
-    "code": "title_required",
-    "message": "title wajib diisi."
-  }
-}
-```
-
-### Hasil Pengujian Manual
-
-Pengujian dilakukan melalui aplikasi di Chrome DevTools dan request langsung ke API untuk memeriksa validasi server.
-
-| Skenario | Status | Hasil |
-|---|---:|---|
-| Membaca daftar tugas Personal | 200 | Berhasil |
-| Membuat tugas valid | 201 | Berhasil |
-| Memperbarui tugas | 200 | Berhasil |
-| Menghapus tugas | 204 | Berhasil |
-| Mengirim judul kosong langsung ke API | 400 | Berhasil; kode `title_required` |
-| Meminta ID tugas yang tidak ditemukan | 404 | Berhasil; kode `todo_not_found` |
-| Mengirim metode `OPTIONS` | 405 | Berhasil; kode `method_not_allowed` |
-| Membuka aplikasi saat koneksi MariaDB belum tersedia | 500 | Terlihat di log; setelah MariaDB XAMPP dijalankan, request daftar kembali 200 |
-
-Pemeriksaan 400 dilakukan langsung terhadap API karena form antarmuka mewajibkan judul sebelum mengirim request. Kegagalan koneksi database dicatat di log Apache/PHP, respons 500 tidak dibuat dengan mengubah atau mematikan database saat pengujian.
-
+## Alur Deployment
+1. Menyimpan kode aplikasi di repository GitHub pada branch E07
+2. Pada Railway pilih repository dan branch E07 agar railway mengambil source code yang benar
+3. Menambahkan database di dalam railway untuk menyimpan tugas di database online
+4. Menghubungkan aplikasi dengan database dengan mengatur koneksi database dengan bagian variabel di dalam railway
+5. Lalu railway mengambil kode dari GitHub dan menyiapkan aplikasi
+6. Setelah status deployment menjadi `Active` maka railway akan memberikan URL dari kode dalam GitHub
+7. Jika kode diperbarui, lakukan push ke branch E07. Railway akan otomatis membuat deployment baru
 
 ### Fitur Utama
 - **Personal ToDo :** tambah, baca, edit, tandai selesai/belum selesai, dan hapus tugas.
